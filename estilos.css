@@ -21,7 +21,7 @@
 
   /* 1 "punto" de diseño: la página está pensada a 1322 px de ancho
      y se agranda o achica proporcionalmente con la pantalla */
-  --u: min(calc(100vw / 1322), 1.25px);
+  --u: min(calc(100vw / 1440), 1px);   /* para achicar o agrandar TODA la página, cambiá el 1px (ej: 0.9px más chico, 1.1px más grande) */
 }
 
 /* ---------- Tipografías (archivos en la carpeta fonts/) ---------- */
@@ -140,7 +140,7 @@ a { color: inherit; text-decoration: none; }
   min-height: calc(280 * var(--u));
   display: flex; align-items: center; justify-content: space-between;
   gap: calc(60 * var(--u));
-  padding: calc(40 * var(--u)) calc(110 * var(--u));
+  padding: calc(40 * var(--u)) max(calc(110 * var(--u)), calc((100% - 1100 * var(--u)) / 2));
 }
 .sobre-mi h2 {
   margin: 0 0 calc(14 * var(--u));
@@ -164,6 +164,8 @@ a { color: inherit; text-decoration: none; }
 .tarjetas {
   display: grid; grid-template-columns: 1fr 1fr;
   gap: calc(28 * var(--u));
+  max-width: calc(1100 * var(--u) + 2 * 110 * var(--u));
+  margin: 0 auto;
   padding: calc(80 * var(--u)) calc(110 * var(--u)) calc(100 * var(--u));
 }
 .tarjeta { display: block; }
