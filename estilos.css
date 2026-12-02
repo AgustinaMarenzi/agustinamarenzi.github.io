@@ -8,6 +8,7 @@
   --marron:  #422a22;   /* textos y botón oscuro */
   --manteca: #fde6b0;   /* texto del botón oscuro */
   --blanco:  #ffffff;
+  --crema-oscuro: #f9f5e4; /* fondo de la franja "Sobre mí" */
 
   --titulos: "Classica", "Helvetica Neue", Arial, sans-serif;   /* Classica (dafont, licencia OFL) */
   --peso-titulo: 400;    /* 400 = Classica Book, 700 = Classica Bold */
@@ -132,8 +133,84 @@ a { color: inherit; text-decoration: none; }
 }
 .esfera iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-/* Sección siguiente (por ahora vacía) */
-.proxima { background: #f9f5e4; min-height: calc(300 * var(--u)); position: relative; z-index: 3; }
+/* ---------- Sobre mí (la mitad de alto que la portada) ---------- */
+.sobre-mi {
+  position: relative; z-index: 3;
+  background: var(--crema-oscuro);
+  min-height: calc(280 * var(--u));
+  display: flex; align-items: center; justify-content: space-between;
+  gap: calc(60 * var(--u));
+  padding: calc(40 * var(--u)) calc(110 * var(--u));
+}
+.sobre-mi h2 {
+  margin: 0 0 calc(14 * var(--u));
+  font-family: var(--titulos); font-weight: var(--peso-titulo);
+  font-size: calc(52 * var(--u)); line-height: 1;
+}
+.sobre-mi p { margin: 0; max-width: 60ch; font-size: calc(18 * var(--u)); line-height: 1.55; }
+.borrador { opacity: .5; font-style: italic; }   /* se ve clarito para que sepas que es un texto de relleno */
+.sobre-mi-foto {
+  flex: none;
+  width: calc(180 * var(--u)); height: calc(180 * var(--u));
+  border-radius: 50%; object-fit: cover;
+}
+.sobre-mi-foto.vacia {
+  display: grid; place-items: center;
+  border: calc(2 * var(--u)) dashed var(--marron); opacity: .45;
+  font-size: calc(15 * var(--u));
+}
+
+/* ---------- Servicios y Cursos (tarjetas como las de hellopieri) ---------- */
+.tarjetas {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: calc(28 * var(--u));
+  padding: calc(80 * var(--u)) calc(110 * var(--u)) calc(100 * var(--u));
+}
+.tarjeta { display: block; }
+.foto-marco {                       /* el marco recorta: los bordes quedan nítidos */
+  display: block;
+  aspect-ratio: 1 / 1;              /* foto 100% cuadrada */
+  border-radius: calc(24 * var(--u));
+  overflow: hidden;
+  isolation: isolate;
+  background: #1b1715;
+}
+.foto-marco img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: filter .45s ease, transform .6s ease;
+}
+.tarjeta:hover .foto-marco img,
+.tarjeta:focus-visible .foto-marco img {
+  filter: blur(12px);               /* cuánto se desenfoca */
+  transform: scale(1.12);           /* agrandada para que el blur no deje bordes claros */
+}
+.foto-marco.vacia {
+  background: #ffffff;
+  border: calc(1.5 * var(--u)) solid #eadfca;
+  display: grid; place-items: center;
+}
+.foto-marco.vacia span { font-size: calc(18 * var(--u)); opacity: .4; }
+.tarjeta-pie {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: calc(20 * var(--u));
+  padding: calc(18 * var(--u)) calc(4 * var(--u)) 0;
+}
+.tarjeta-titulo {
+  display: block;
+  font-family: var(--titulos); font-weight: var(--peso-titulo);
+  font-size: calc(36 * var(--u)); line-height: 1.1;
+  margin-bottom: calc(6 * var(--u));
+}
+.tarjeta-texto { display: block; font-size: calc(17 * var(--u)); line-height: 1.5; max-width: 46ch; }
+.tarjeta-flecha {
+  flex: none;
+  width: calc(48 * var(--u)); height: calc(48 * var(--u));
+  border-radius: 50%; border: calc(2 * var(--u)) solid var(--marron);
+  display: grid; place-items: center;
+  font-family: Arial, sans-serif; font-size: calc(20 * var(--u));
+  transition: background .25s, color .25s, transform .25s;
+}
+.tarjeta:hover .tarjeta-flecha { background: var(--marron); color: var(--fondo); transform: rotate(45deg); }
 
 /* ---------- Celular ---------- */
 @media (max-width: 700px) {
@@ -147,4 +224,13 @@ a { color: inherit; text-decoration: none; }
   .botones { gap: calc(24 * var(--u)); margin-top: calc(36 * var(--u)); }
   .botones .boton { font-size: calc(30 * var(--u)); height: calc(76 * var(--u)); padding: 0 calc(30 * var(--u)); }
   .subtitulo { left: 0; right: 0; text-align: center; bottom: auto; top: calc(560 * var(--u)); font-size: calc(30 * var(--u)); }
+  .sobre-mi { flex-direction: column-reverse; align-items: flex-start; padding: calc(60 * var(--u)) calc(40 * var(--u)); }
+  .sobre-mi h2 { font-size: calc(64 * var(--u)); }
+  .sobre-mi p { font-size: calc(30 * var(--u)); }
+  .sobre-mi-foto { width: calc(220 * var(--u)); height: calc(220 * var(--u)); }
+  .sobre-mi-foto.vacia, .foto-marco.vacia span { font-size: calc(28 * var(--u)); }
+  .tarjetas { grid-template-columns: 1fr; gap: calc(60 * var(--u)); padding: calc(70 * var(--u)) calc(40 * var(--u)); }
+  .tarjeta-titulo { font-size: calc(56 * var(--u)); }
+  .tarjeta-texto { font-size: calc(29 * var(--u)); }
+  .tarjeta-flecha { width: calc(76 * var(--u)); height: calc(76 * var(--u)); font-size: calc(32 * var(--u)); }
 }

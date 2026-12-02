@@ -7,7 +7,7 @@
 <meta name="description" content="Agus Marenzi, artista 3D. Personajes, props y escenarios para videojuegos, animación y contenido.">
 <link rel="preload" href="fonts/Classica-Book.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/Sansation-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=12">
+<link rel="stylesheet" href="estilos.css?v=13">
 </head>
 <body>
 
@@ -46,8 +46,42 @@
   <p class="subtitulo">3D character &amp; environment artist</p>
 </section>
 
-<!-- ============ PRÓXIMA SECCIÓN (la armamos después) ============ -->
-<section class="proxima" id="sobre-mi"></section>
+<!-- ============ SOBRE MÍ ============ -->
+<section class="sobre-mi" id="sobre-mi">
+  <div class="sobre-mi-texto">
+    <h2>Sobre mí</h2>
+    <!-- ✏️ Reemplazá este párrafo por tu descripción (2 a 4 líneas) -->
+    <p class="borrador">Acá va tu descripción: quién sos, qué hacés y qué te gusta crear. Un párrafo cortito, de dos a cuatro líneas, alcanza.</p>
+  </div>
+  <!-- ✏️ Para poner tu foto: subila a la carpeta img/ con el nombre "yo.jpg" y cambiá el div de abajo por:
+       <img src="img/yo.jpg" alt="Foto de Agus" class="sobre-mi-foto"> -->
+  <div class="sobre-mi-foto vacia" aria-hidden="true">tu foto</div>
+</section>
+
+<!-- ============ SERVICIOS Y CURSOS ============ -->
+<section class="tarjetas" id="servicios">
+  <a href="#servicios" class="tarjeta">  <!-- ✏️ cuando exista la página de servicios, cambiá #servicios por servicios.html -->
+    <span class="foto-marco"><img src="img/vecna.webp" alt="Escultura 3D de Vecna hecha por Agus" loading="lazy"></span>
+    <span class="tarjeta-pie">
+      <span>
+        <span class="tarjeta-titulo">Servicios</span>
+        <span class="tarjeta-texto">Diseño 3D hecho a medida: personajes, props y escenarios, desde el concept hasta el modelo final, listos para videojuegos, animación, publicidad o redes.</span>
+      </span>
+      <span class="tarjeta-flecha" aria-hidden="true">↗</span>
+    </span>
+  </a>
+
+  <a href="#cursos" class="tarjeta" id="cursos">
+    <span class="foto-marco vacia"><span>Próximamente</span></span>
+    <span class="tarjeta-pie">
+      <span>
+        <span class="tarjeta-titulo">Cursos</span>
+        <span class="tarjeta-texto">Muy pronto vas a encontrar acá cursos y recursos para aprender 3D.</span>
+      </span>
+      <span class="tarjeta-flecha" aria-hidden="true">↗</span>
+    </span>
+  </a>
+</section>
 
 <!-- Versión propia de la esfera (sin Spline), guardada por si la queremos usar: esfera-propia.js -->
 </body>
