@@ -14,7 +14,7 @@
   --tamano-titulo: 92;   /* tamaño del "hi im agus 3d artist" */
 
   /* Esfera */
-  --esfera-escala: 1.25; /* tamaño de la esfera: 1 = original (más nítida), 1.25 = 25% más grande */
+  --esfera-escala: 1;    /* tamaño de la esfera: 1 = original (más nítida), 1.25 = 25% más grande */
   --esfera-bajar: 0px;   /* número positivo = la esfera baja (se ve menos), negativo = sube (se ve más) */
   --texto:   "Sansation", "Helvetica Neue", Arial, sans-serif;     /* Sansation (dafont) */
 
@@ -81,7 +81,7 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Inicio ---------- */
 .inicio {
   position: relative;
-  height: calc(640 * var(--u));   /* alto de la portada: la esfera queda cortada en el borde de abajo */
+  height: calc(560 * var(--u));   /* alto de la portada (más chico = la franja de abajo sube): la esfera queda cortada en el borde de abajo */
   overflow: hidden;
 }
 .titulo {
