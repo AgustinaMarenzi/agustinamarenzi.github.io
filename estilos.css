@@ -14,8 +14,7 @@
   --tamano-titulo: 92;   /* tamaño del "hi im agus 3d artist" */
 
   /* Esfera */
-  --esfera-tamano: 380;  /* ancho de la esfera */
-  --esfera-se-ve: 0.56;  /* qué parte se ve: 0.5 = la mitad, 1 = entera */
+  --esfera-bajar: 0px;   /* número positivo = la esfera baja (se ve menos), negativo = sube (se ve más) */
   --texto:   "Fraunces", Georgia, serif;                           /* reemplazo de Recoleta */
 
   /* 1 "punto" de diseño: la página está pensada a 1322 px de ancho
@@ -124,24 +123,22 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
 }
 
-/* Esfera: centrada abajo y cortada por el borde de la portada */
+/* Esfera de Spline: centrada abajo y cortada por el borde de la portada.
+   Se muestra a su tamaño original (sin agrandar) para que se vea nítida. */
 .esfera {
-  --d: calc(var(--esfera-tamano) * var(--u));
   position: absolute; z-index: 1;
-  left: calc(50% - var(--d) * 0.85);
-  top: calc(100% + (0.5 - var(--esfera-se-ve)) * var(--d) - var(--d) * 0.85);
-  width: calc(var(--d) * 1.7); height: calc(var(--d) * 1.7);
-  cursor: grab;
-  touch-action: pan-y;
+  width: 700px; height: 700px;
+  left: calc(50% - 350px);
+  top: calc(100% - 350px + var(--esfera-bajar));
 }
-.esfera.agarrando { cursor: grabbing; }
+.esfera iframe { width: 100%; height: 100%; border: 0; display: block; }
 
 /* Sección siguiente (por ahora vacía) */
 .proxima { background: #f9f5e4; min-height: calc(300 * var(--u)); position: relative; z-index: 3; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 700px) {
-  :root { --u: calc(100vw / 760); --esfera-tamano: 520; }
+  :root { --u: calc(100vw / 760); }
   .links { display: none; }
   .menu { height: calc(96 * var(--u)); left: calc(24 * var(--u)); right: calc(24 * var(--u)); top: calc(20 * var(--u)); border-radius: calc(26 * var(--u)); }
   .logo img { width: calc(64 * var(--u)); }
