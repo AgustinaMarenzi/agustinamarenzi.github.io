@@ -14,3 +14,9 @@ Se publica sola en **https://agustinamarenzi.github.io** cada vez que se guarda 
 - `fonts/` → las tipografías: Albert Sans (títulos) y Fraunces (texto). Las dos son gratis y de uso comercial libre (licencia SIL Open Font License).
 
 > Nota: el título ahora usa **Classica Bold** de Wojciech Kalinowski (wmk69), también bajo licencia SIL Open Font License 1.1, que permite uso comercial.
+
+## La esfera
+Está hecha a mano con Three.js (archivo `esfera.js`), sin Spline: no tiene cartel ni se pixela.
+- Tamaño y cuánto se ve: en `estilos.css`, `--esfera-tamano` y `--esfera-se-ve`.
+- Colores, cantidad de esferitas, cuánto se abre y velocidad de giro: arriba de todo en `esfera.js`.
+- Título: `--tamano-titulo` y `--peso-titulo` (400 = Classica Book, 700 = Classica Bold) en `estilos.css`.

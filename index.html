@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agus Marenzi · Artista 3D</title>
 <meta name="description" content="Agus Marenzi, artista 3D. Personajes, props y escenarios para videojuegos, animación y contenido.">
-<link rel="preload" href="fonts/Classica-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Classica-Book.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=7">
+<link rel="stylesheet" href="estilos.css?v=9">
 </head>
 <body>
 
@@ -28,11 +28,6 @@
 <!-- ============ INICIO ============ -->
 <section class="inicio" id="inicio">
 
-  <!-- Esfera interactiva de Spline (queda detrás del texto) -->
-  <div class="esfera">
-    <iframe src="https://my.spline.design/interactivespherescopy-1MrCXyQCSmetJsVLFeuPpStD/" title="Esferas 3D interactivas" loading="eager"></iframe>
-  </div>
-
   <h1 class="titulo" translate="no">
     <span class="linea">hi<img src="img/tulipanes.webp" alt="" class="sticker tulipanes">im<img src="img/mariposa.webp" alt="" class="sticker mariposa">agus</span>
     <span class="linea"><img src="img/estrella.webp" alt="" class="sticker estrella">3d artist<img src="img/sillon.webp" alt="" class="sticker sillon"></span>
@@ -43,9 +38,15 @@
     <a href="#contacto" class="boton boton-borde">Trabajemos juntos</a>
   </div>
 
+  <!-- Esfera interactiva (esfera.js) -->
+  <canvas id="esfera" class="esfera" aria-label="Esferas 3D: pasá el mouse para abrirlas y arrastrá para girarlas"></canvas>
+
   <p class="subtitulo">3D character &amp; environment artist</p>
 </section>
 
-<script src="esfera.js?v=7"></script>
+<!-- ============ PRÓXIMA SECCIÓN (la armamos después) ============ -->
+<section class="proxima" id="sobre-mi"></section>
+
+<script type="module" src="esfera.js?v=9"></script>
 </body>
 </html>

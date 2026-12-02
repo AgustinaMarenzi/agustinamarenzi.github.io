@@ -9,7 +9,13 @@
   --manteca: #fde6b0;   /* texto del botón oscuro */
   --blanco:  #ffffff;
 
-  --titulos: "Classica", "Helvetica Neue", Arial, sans-serif;   /* Classica Bold (dafont, licencia OFL) */
+  --titulos: "Classica", "Helvetica Neue", Arial, sans-serif;   /* Classica (dafont, licencia OFL) */
+  --peso-titulo: 400;    /* 400 = Classica Book, 700 = Classica Bold */
+  --tamano-titulo: 92;   /* tamaño del "hi im agus 3d artist" */
+
+  /* Esfera */
+  --esfera-tamano: 380;  /* ancho de la esfera */
+  --esfera-se-ve: 0.56;  /* qué parte se ve: 0.5 = la mitad, 1 = entera */
   --texto:   "Fraunces", Georgia, serif;                           /* reemplazo de Recoleta */
 
   /* 1 "punto" de diseño: la página está pensada a 1322 px de ancho
@@ -18,6 +24,7 @@
 }
 
 /* ---------- Tipografías (archivos en la carpeta fonts/) ---------- */
+@font-face { font-family: "Classica"; font-weight: 400; font-display: swap; src: url(fonts/Classica-Book.ttf) format("truetype"); }
 @font-face { font-family: "Classica"; font-weight: 700; font-display: swap; src: url(fonts/Classica-Bold.ttf) format("truetype"); }
 @font-face { font-family: "Fraunces"; font-weight: 100 900; font-display: swap; src: url(fonts/fraunces-latin-full-normal.woff2) format("woff2"); }
 @font-face { font-family: "Fraunces"; font-weight: 100 900; font-display: swap; src: url(fonts/fraunces-latin-ext-full-normal.woff2) format("woff2");
@@ -77,64 +84,71 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Inicio ---------- */
 .inicio {
   position: relative;
-  height: calc(650 * var(--u));   /* alto de la portada: la esfera queda cortada justo en el borde de abajo */
+  height: calc(640 * var(--u));   /* alto de la portada: la esfera queda cortada en el borde de abajo */
   overflow: hidden;
 }
 .titulo {
   position: relative; z-index: 2;
-  margin: 0;
-  padding: calc(92 * var(--u)) 0 0 calc(68 * var(--u));
+  width: max-content;
+  margin: 0 auto;
+  padding-top: calc(100 * var(--u));
   font-family: var(--titulos);
-  font-weight: 700;
-  font-size: calc(110 * var(--u));
-  line-height: calc(112 * var(--u));
-  letter-spacing: -0.018em;
-  pointer-events: none;            /* deja pasar el mouse a la esfera */
+  font-weight: var(--peso-titulo);
+  font-size: calc(var(--tamano-titulo) * var(--u));
+  line-height: 1.07;
+  letter-spacing: -0.01em;
+  pointer-events: none;
 }
 .linea { display: flex; align-items: center; white-space: nowrap; }
-.linea + .linea { word-spacing: calc(7 * var(--u)); }
+.linea + .linea { word-spacing: 0.05em; }
 
-/* Stickers entre las palabras: cambiá tamaño (height) y posición (margin / translate) */
+/* Stickers entre las palabras (tamaños en "em" = relativos al título) */
 .sticker { display: block; flex: none; }
-.tulipanes { height: calc(95 * var(--u)); margin: 0 calc(6 * var(--u)) 0 calc(14 * var(--u)); rotate: 22deg; }
-.mariposa  { height: calc(70 * var(--u)); margin: 0 calc(-6 * var(--u)) 0 calc(2 * var(--u)); translate: 0 calc(10 * var(--u)); }
-.estrella  { height: calc(86 * var(--u)); margin: 0 calc(12 * var(--u)) 0 calc(2 * var(--u)); rotate: -8deg; }
-.sillon    { height: calc(86 * var(--u)); margin-left: calc(14 * var(--u)); translate: 0 calc(8 * var(--u)); }
+.tulipanes { height: .86em; margin: 0 .06em 0 .1em; rotate: 22deg; }
+.mariposa  { height: .64em; margin: 0 -.03em 0 .02em; translate: 0 .08em; }
+.estrella  { height: .8em;  margin: 0 .1em 0 0; rotate: -8deg; }
+.sillon    { height: .8em;  margin-left: .1em; translate: 0 .07em; }
 
 .botones {
   position: relative; z-index: 2;
-  display: flex; gap: calc(24 * var(--u));
-  margin: calc(27 * var(--u)) 0 0 calc(59 * var(--u));
+  display: flex; justify-content: center; gap: calc(50 * var(--u));
+  margin-top: calc(18 * var(--u));
 }
-.botones .boton-oscuro { width: calc(166 * var(--u)); }
-.botones .boton-borde  { width: calc(167 * var(--u)); }
+.botones .boton { width: auto; padding: 0 calc(14 * var(--u)); height: calc(42 * var(--u)); }
 
 .subtitulo {
   position: absolute; z-index: 2;
-  left: calc(18 * var(--u)); top: calc(604 * var(--u));
+  left: calc(20 * var(--u)); bottom: calc(18 * var(--u));
   margin: 0;
   font-size: calc(17.8 * var(--u));
   pointer-events: none;
 }
 
-/* Esfera: el tamaño y la posición se calculan en esfera.js
-   (ahí podés cambiar qué tan grande es y cuánto se ve) */
+/* Esfera: centrada abajo y cortada por el borde de la portada */
 .esfera {
+  --d: calc(var(--esfera-tamano) * var(--u));
   position: absolute; z-index: 1;
-  width: 600px; height: 600px;    /* no tocar: esfera.js lo agranda con zoom para que se vea nítida */
+  left: calc(50% - var(--d) * 0.85);
+  top: calc(100% + (0.5 - var(--esfera-se-ve)) * var(--d) - var(--d) * 0.85);
+  width: calc(var(--d) * 1.7); height: calc(var(--d) * 1.7);
+  cursor: grab;
+  touch-action: pan-y;
 }
-.esfera iframe { width: 100%; height: 100%; border: 0; display: block; }
+.esfera.agarrando { cursor: grabbing; }
+
+/* Sección siguiente (por ahora vacía) */
+.proxima { background: #f9f5e4; min-height: calc(300 * var(--u)); position: relative; z-index: 3; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 700px) {
-  :root { --u: calc(100vw / 840); }
+  :root { --u: calc(100vw / 760); --esfera-tamano: 520; }
   .links { display: none; }
   .menu { height: calc(96 * var(--u)); left: calc(24 * var(--u)); right: calc(24 * var(--u)); top: calc(20 * var(--u)); border-radius: calc(26 * var(--u)); }
   .logo img { width: calc(64 * var(--u)); }
   .menu .boton { margin-left: auto; width: auto; font-size: calc(30 * var(--u)); height: calc(70 * var(--u)); padding: 0 calc(30 * var(--u)); }
-  .inicio { height: max(520px, 74svh); }
-  .titulo { padding: calc(170 * var(--u)) 0 0 calc(40 * var(--u)); }
-  .botones { margin-left: calc(40 * var(--u)); margin-top: calc(40 * var(--u)); }
-  .botones .boton { width: auto; font-size: calc(32 * var(--u)); height: calc(80 * var(--u)); padding: 0 calc(34 * var(--u)); }
-  .subtitulo { position: relative; top: auto; left: auto; margin: calc(40 * var(--u)) 0 0 calc(40 * var(--u)); font-size: calc(34 * var(--u)); }
+  .inicio { height: calc(1060 * var(--u)); }
+  .titulo { padding-top: calc(190 * var(--u)); }
+  .botones { gap: calc(24 * var(--u)); margin-top: calc(36 * var(--u)); }
+  .botones .boton { font-size: calc(30 * var(--u)); height: calc(76 * var(--u)); padding: 0 calc(30 * var(--u)); }
+  .subtitulo { left: 0; right: 0; text-align: center; bottom: auto; top: calc(560 * var(--u)); font-size: calc(30 * var(--u)); }
 }
