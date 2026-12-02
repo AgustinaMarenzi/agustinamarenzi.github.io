@@ -11,7 +11,7 @@ Se publica sola en **https://agustinamarenzi.github.io** cada vez que se guarda 
 - `index.html` → los textos y el orden de las cosas.
 - `estilos.css` → colores, tamaños y posiciones. Arriba de todo están los colores (`--violeta`, `--marron`, etc.).
 - `img/` → las imágenes (stickers del título).
-- `fonts/` → las tipografías: Albert Sans (títulos) y Fraunces (texto). Las dos son gratis y de uso comercial libre (licencia SIL Open Font License).
+- `fonts/` → las tipografías: Classica (títulos, licencia SIL OFL) y Sansation de Bernd Montag (textos, bajada de dafont como gratuita).
 
 > Nota: el título ahora usa **Classica Bold** de Wojciech Kalinowski (wmk69), también bajo licencia SIL Open Font License 1.1, que permite uso comercial.
 

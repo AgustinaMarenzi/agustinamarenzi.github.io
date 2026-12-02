@@ -14,8 +14,9 @@
   --tamano-titulo: 92;   /* tamaño del "hi im agus 3d artist" */
 
   /* Esfera */
+  --esfera-escala: 1.25; /* tamaño de la esfera: 1 = original (más nítida), 1.25 = 25% más grande */
   --esfera-bajar: 0px;   /* número positivo = la esfera baja (se ve menos), negativo = sube (se ve más) */
-  --texto:   "Fraunces", Georgia, serif;                           /* reemplazo de Recoleta */
+  --texto:   "Sansation", "Helvetica Neue", Arial, sans-serif;     /* Sansation (dafont) */
 
   /* 1 "punto" de diseño: la página está pensada a 1322 px de ancho
      y se agranda o achica proporcionalmente con la pantalla */
@@ -23,11 +24,9 @@
 }
 
 /* ---------- Tipografías (archivos en la carpeta fonts/) ---------- */
+@font-face { font-family: "Sansation"; font-weight: 400; font-display: swap; src: url(fonts/Sansation-Regular.ttf) format("truetype"); }
 @font-face { font-family: "Classica"; font-weight: 400; font-display: swap; src: url(fonts/Classica-Book.ttf) format("truetype"); }
 @font-face { font-family: "Classica"; font-weight: 700; font-display: swap; src: url(fonts/Classica-Bold.ttf) format("truetype"); }
-@font-face { font-family: "Fraunces"; font-weight: 100 900; font-display: swap; src: url(fonts/fraunces-latin-full-normal.woff2) format("woff2"); }
-@font-face { font-family: "Fraunces"; font-weight: 100 900; font-display: swap; src: url(fonts/fraunces-latin-ext-full-normal.woff2) format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
@@ -37,8 +36,7 @@ body {
   background: var(--fondo);
   color: var(--marron);
   font-family: var(--texto);
-  font-weight: 340;
-  font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 14;  /* así Fraunces se parece a Recoleta */
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -130,6 +128,7 @@ a { color: inherit; text-decoration: none; }
   width: 700px; height: 700px;
   left: calc(50% - 350px);
   top: calc(100% - 350px + var(--esfera-bajar));
+  transform: scale(var(--esfera-escala));
 }
 .esfera iframe { width: 100%; height: 100%; border: 0; display: block; }
 
