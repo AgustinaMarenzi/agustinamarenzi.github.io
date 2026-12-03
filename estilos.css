@@ -126,9 +126,9 @@ a { color: inherit; text-decoration: none; }
    Se muestra a su tamaño original (sin agrandar) para que se vea nítida. */
 .esfera {
   position: absolute; z-index: 1;
-  width: 540px; height: 540px;      /* cuadro justo: fuera de él, la estela de estrellitas sigue funcionando */
-  left: calc(50% - 270px);
-  top: calc(100% - 270px + var(--esfera-bajar));
+  width: 700px; height: 700px;      /* no achicar: Spline cambia el tamaño y la posición de la esfera */
+  left: calc(50% - 350px);
+  top: calc(100% - 350px + var(--esfera-bajar));
   transform: scale(var(--esfera-escala));
 }
 .esfera iframe { width: 100%; height: 100%; border: 0; display: block; }
