@@ -355,6 +355,26 @@ a { color: inherit; text-decoration: none; }
   font-size: calc(13 * var(--u)); letter-spacing: .04em;
 }
 
+/* ---------- Pie de página: solo redes, centradas ---------- */
+.pie {
+  background: var(--marron);
+  color: var(--fondo);
+  text-align: center;
+  padding: calc(70 * var(--u)) calc(30 * var(--u)) calc(80 * var(--u));
+}
+.pie-titulo {
+  margin: 0 0 calc(22 * var(--u));
+  font-size: calc(13 * var(--u)); letter-spacing: .12em; text-transform: uppercase;
+  opacity: .6;
+}
+.pie-redes {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: calc(26 * var(--u));
+}
+.pie-redes a { font-size: calc(20 * var(--u)); transition: color .25s; }
+.pie-redes a:hover { color: var(--violeta); }
+.pie-redes img { width: calc(20 * var(--u)); height: auto; }
+
 /* ---------- Estela de estrellitas del mouse (estrellitas.js) ---------- */
 .estrellita { position: fixed; z-index: 100; pointer-events: none; height: auto; will-change: transform, opacity; }
 
@@ -391,6 +411,10 @@ a { color: inherit; text-decoration: none; }
   .cartel p { font-size: calc(28 * var(--u)); }
   .cartel-boton { font-size: calc(28 * var(--u)); padding: calc(16 * var(--u)) calc(34 * var(--u)); }
   .cartel:hover { transform: none; }
+  .pie-redes a { font-size: calc(32 * var(--u)); }
+  .pie-redes { gap: calc(18 * var(--u)) calc(40 * var(--u)); }
+  .pie-redes img { display: none; }
+  .pie-titulo { font-size: calc(22 * var(--u)); }
 }
 
 /* Si la persona pidió menos animaciones en su compu, los stickers no se sacuden */

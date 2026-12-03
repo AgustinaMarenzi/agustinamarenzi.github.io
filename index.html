@@ -7,7 +7,7 @@
 <meta name="description" content="Agus Marenzi, artista 3D. Personajes, props y escenarios para videojuegos, animación y contenido.">
 <link rel="preload" href="fonts/Classica-Book.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/Sansation-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=29">
+<link rel="stylesheet" href="estilos.css?v=30">
 </head>
 <body>
 
@@ -150,6 +150,20 @@
   </div>
 </section>
 
+<!-- ============ PIE: REDES ============ -->
+<footer class="pie" id="contacto">
+  <p class="pie-titulo">Redes</p>
+  <nav class="pie-redes" aria-label="Redes sociales">
+      <a href="https://www.instagram.com/agusmarenziart/" target="_blank" rel="noopener">Instagram</a>
+      <img src="img/estrellitas/1.webp" alt="" aria-hidden="true">
+      <a href="https://www.tiktok.com/@agusmarenzi_" target="_blank" rel="noopener">TikTok</a>
+      <img src="img/estrellitas/3.webp" alt="" aria-hidden="true">
+      <a href="https://www.artstation.com/agustinamarenzi" target="_blank" rel="noopener">ArtStation</a>
+      <img src="img/estrellitas/5.webp" alt="" aria-hidden="true">
+      <a href="https://www.linkedin.com/in/agustina-bel%C3%A9n-marenzi-826083289/" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+</footer>
+
 </div><!-- fin .contenido -->
 
 <script>
@@ -160,8 +174,8 @@
     addEventListener('load', ubicar); addEventListener('resize', ubicar); document.fonts && document.fonts.ready.then(ubicar);
   })();
 </script>
-<script src="estrellitas.js?v=29"></script>
-<script src="navegacion.js?v=29"></script>
+<script src="estrellitas.js?v=30"></script>
+<script src="navegacion.js?v=30"></script>
 <script>
   /* Duplica las fotos de la cinta para que pase sin cortes */
   (function () { const f = document.getElementById('cinta-fila'); f.innerHTML += f.innerHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"'); })();
