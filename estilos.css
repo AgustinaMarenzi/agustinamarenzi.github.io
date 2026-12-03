@@ -188,7 +188,12 @@ a { color: inherit; text-decoration: none; }
 .sobre-mi-foto {
   flex: none;
   width: calc(180 * var(--u)); height: calc(180 * var(--u));
-  border-radius: 50%; object-fit: cover;
+  border-radius: 50%;
+  overflow: hidden;                 /* recorta la foto en círculo */
+}
+.sobre-mi-foto img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transform: rotate(-12deg) scale(1.3);   /* inclinada a la izquierda; agrandada para llenar el círculo */
 }
 .sobre-mi-foto.vacia {
   display: grid; place-items: center;
