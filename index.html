@@ -7,7 +7,7 @@
 <meta name="description" content="Agus Marenzi, artista 3D. Personajes, props y escenarios para videojuegos, animación y contenido.">
 <link rel="preload" href="fonts/Classica-Book.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/Sansation-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=19">
+<link rel="stylesheet" href="estilos.css?v=20">
 </head>
 <body>
 
@@ -28,6 +28,8 @@
 <!-- ============ INICIO ============ -->
 <section class="inicio" id="inicio">
 
+  <!-- Título y botones: bajan con el scroll hasta el borde de abajo de la portada -->
+  <div class="portada-centro">
   <h1 class="titulo" translate="no">
     <span class="linea">hi<img src="img/tulipanes.webp" alt="" class="sticker tulipanes">im<img src="img/mariposa.webp" alt="" class="sticker mariposa">agus</span>
     <span class="linea"><img src="img/estrella.webp" alt="" class="sticker estrella">3d artist<img src="img/sillon.webp" alt="" class="sticker sillon"></span>
@@ -36,6 +38,7 @@
   <div class="botones">
     <a href="#portfolio" class="boton boton-oscuro">Conoce mi Trabajo</a>
     <a href="#contacto" class="boton boton-borde">Trabajemos juntos</a>
+  </div>
   </div>
 
   <!-- Esfera de Spline (sacada por ahora). Para volver a ponerla, borrá esta línea y la línea final que cierra el comentario.
@@ -47,7 +50,7 @@
   <p class="subtitulo">3D character &amp; environment artist</p>
 </section>
 
-<!-- Todo lo que sigue pasa POR ENCIMA de la portada al scrollear -->
+<!-- Todo lo que va debajo de la portada -->
 <div class="contenido">
 
 <!-- ============ SOBRE MÍ ============ -->
@@ -89,7 +92,15 @@
 
 </div><!-- fin .contenido -->
 
-<script src="estrellitas.js?v=19"></script>
+<script>
+  /* Calcula dónde arranca el título para que baje con el scroll desde el centro */
+  (function () {
+    const c = document.querySelector('.portada-centro');
+    function ubicar() { c.style.top = ''; c.style.position = 'static'; const y = c.getBoundingClientRect().top + scrollY; c.style.position = ''; c.style.top = y + 'px'; }
+    addEventListener('load', ubicar); addEventListener('resize', ubicar); document.fonts && document.fonts.ready.then(ubicar);
+  })();
+</script>
+<script src="estrellitas.js?v=20"></script>
 <!-- Versión propia de la esfera (sin Spline), guardada por si la queremos usar: esfera-propia.js -->
 </body>
 </html>
