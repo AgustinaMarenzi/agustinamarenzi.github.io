@@ -374,6 +374,13 @@ a { color: inherit; text-decoration: none; }
 .pie-redes a { font-size: calc(20 * var(--u)); transition: color .25s; }
 .pie-redes a:hover { color: var(--violeta); }
 .pie-redes img { width: calc(20 * var(--u)); height: auto; }
+.pie-boton {
+  margin-top: calc(40 * var(--u));
+  height: calc(52 * var(--u)); padding: 0 calc(30 * var(--u));
+  font-size: calc(18 * var(--u));
+  color: var(--marron); border-color: var(--fondo);
+}
+.pie-boton:hover { background: var(--violeta); border-color: var(--violeta); }
 
 /* ---------- Estela de estrellitas del mouse (estrellitas.js) ---------- */
 .estrellita { position: fixed; z-index: 100; pointer-events: none; height: auto; will-change: transform, opacity; }
@@ -415,6 +422,7 @@ a { color: inherit; text-decoration: none; }
   .pie-redes { gap: calc(18 * var(--u)) calc(40 * var(--u)); }
   .pie-redes img { display: none; }
   .pie-titulo { font-size: calc(22 * var(--u)); }
+  .pie-boton { font-size: calc(30 * var(--u)); height: calc(84 * var(--u)); padding: 0 calc(44 * var(--u)); margin-top: calc(50 * var(--u)); }
 }
 
 /* Si la persona pidió menos animaciones en su compu, los stickers no se sacuden */
