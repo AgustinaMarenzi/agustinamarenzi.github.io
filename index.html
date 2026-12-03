@@ -7,7 +7,7 @@
 <meta name="description" content="Agus Marenzi, artista 3D. Personajes, props y escenarios para videojuegos, animación y contenido.">
 <link rel="preload" href="fonts/Classica-Book.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/Sansation-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=25">
+<link rel="stylesheet" href="estilos.css?v=26">
 </head>
 <body>
 
@@ -89,6 +89,28 @@
   </a>
 </section>
 
+
+<!-- ============ TRABAJOS (cinta que pasa sola) ============ -->
+<section class="trabajos" id="portfolio">
+  <h2>Piezas 3D listas para cobrar vida</h2>
+  <p class="trabajos-sub">Personajes, props y escenarios hechos con mucho detalle.</p>
+  <div class="cinta" aria-label="Algunos de mis trabajos">
+    <!-- ✏️ Para agregar o sacar trabajos: cambiá la lista de abajo (las fotos van en img/trabajos/) -->
+    <div class="cinta-fila" id="cinta-fila">
+      <img src="img/trabajos/viktor.webp" alt="Viktor" loading="lazy">
+      <img src="img/trabajos/casas.webp" alt="Escenario de casas estilizadas" loading="lazy">
+      <img src="img/trabajos/mascara.webp" alt="Máscara" loading="lazy">
+      <img src="img/trabajos/fishbones.webp" alt="FishBones" loading="lazy">
+      <img src="img/trabajos/terrario.webp" alt="Terrarium Bot" loading="lazy">
+      <img src="img/trabajos/vecna.webp" alt="Vecna" loading="lazy">
+      <img src="img/trabajos/casco.webp" alt="Máscara de gas" loading="lazy">
+      <img src="img/trabajos/jinx.webp" alt="Jinx" loading="lazy">
+      <img src="img/trabajos/madera.webp" alt="Plataforma de madera" loading="lazy">
+      <img src="img/trabajos/sally.webp" alt="Sally" loading="lazy">
+    </div>
+  </div>
+</section>
+
 </div><!-- fin .contenido -->
 
 <script>
@@ -99,8 +121,12 @@
     addEventListener('load', ubicar); addEventListener('resize', ubicar); document.fonts && document.fonts.ready.then(ubicar);
   })();
 </script>
-<script src="estrellitas.js?v=25"></script>
-<script src="navegacion.js?v=25"></script>
+<script src="estrellitas.js?v=26"></script>
+<script src="navegacion.js?v=26"></script>
+<script>
+  /* Duplica las fotos de la cinta para que pase sin cortes */
+  (function () { const f = document.getElementById('cinta-fila'); f.innerHTML += f.innerHTML.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"'); })();
+</script>
 <!-- Versión propia de la esfera (sin Spline), guardada por si la queremos usar: esfera-propia.js -->
 </body>
 </html>
