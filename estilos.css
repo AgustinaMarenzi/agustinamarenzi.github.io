@@ -291,6 +291,61 @@ a { color: inherit; text-decoration: none; }
 @keyframes pasar { to { transform: translateX(calc(-50% - 11 * var(--u))); } }
 @media (prefers-reduced-motion: reduce) { .cinta-fila { animation: none; } }
 
+.trabajos h2 em { font-style: italic; }   /* "preparadas para despegar" inclinada */
+
+/* ---------- Qué ofrezco: carteles que se agrandan y cambian de color ---------- */
+.ofrezco {
+  background: var(--fondo);
+  text-align: center;
+  padding: calc(80 * var(--u)) calc(40 * var(--u)) calc(100 * var(--u));
+}
+.ofrezco h2 {
+  margin: 0;
+  font-family: var(--titulos); font-weight: var(--peso-titulo);
+  font-size: calc(52 * var(--u)); line-height: 1.05;
+}
+.ofrezco-sub { margin: calc(10 * var(--u)) 0 calc(50 * var(--u)); font-size: calc(18 * var(--u)); }
+.carteles {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: calc(26 * var(--u));
+  max-width: calc(1100 * var(--u)); margin: 0 auto;
+}
+.cartel {
+  width: calc(330 * var(--u));
+  display: flex; flex-direction: column; align-items: center;
+  padding: calc(34 * var(--u)) calc(28 * var(--u)) calc(28 * var(--u));
+  background: var(--fondo);
+  color: var(--marron);
+  border: calc(2 * var(--u)) solid var(--marron);
+  border-radius: calc(26 * var(--u));
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, color .3s, box-shadow .35s;
+}
+.cartel h3 {
+  margin: 0 0 calc(12 * var(--u));
+  font-family: var(--titulos); font-weight: var(--peso-titulo);
+  font-size: calc(32 * var(--u)); line-height: 1.1;
+}
+.cartel p { margin: 0 0 calc(24 * var(--u)); font-size: calc(16.5 * var(--u)); line-height: 1.5; flex: 1; }
+.cartel-boton {
+  display: inline-flex; align-items: center; gap: calc(8 * var(--u));
+  padding: calc(10 * var(--u)) calc(22 * var(--u));
+  border-radius: 999px;
+  background: var(--marron); color: var(--fondo);
+  border: calc(2 * var(--u)) solid var(--marron);
+  font-size: calc(16 * var(--u));
+  transition: background .3s, color .3s, border-color .3s;
+}
+.cartel-boton span { font-family: Arial, sans-serif; transition: transform .3s; }
+/* Al pasar el mouse: se agranda y se invierten los colores */
+.cartel:hover {
+  transform: scale(1.07);
+  background: var(--marron); color: var(--fondo);
+  box-shadow: 0 calc(18 * var(--u)) calc(40 * var(--u)) calc(-18 * var(--u)) rgba(66, 42, 34, .6);
+  position: relative; z-index: 1;
+}
+.cartel:hover .cartel-boton { background: var(--fondo); color: var(--marron); border-color: var(--fondo); }
+.cartel:hover .cartel-boton span { transform: translateX(4px); }
+
 /* ---------- Estela de estrellitas del mouse (estrellitas.js) ---------- */
 .estrellita { position: fixed; z-index: 100; pointer-events: none; height: auto; will-change: transform, opacity; }
 
@@ -320,6 +375,13 @@ a { color: inherit; text-decoration: none; }
   .trabajos-sub { font-size: calc(28 * var(--u)); padding: 0 calc(30 * var(--u)); }
   .cinta { max-width: none; }
   .cinta-fila img { height: calc(420 * var(--u)); }
+  .ofrezco h2 { font-size: calc(60 * var(--u)); }
+  .ofrezco-sub { font-size: calc(28 * var(--u)); }
+  .cartel { width: 100%; padding: calc(50 * var(--u)) calc(40 * var(--u)); }
+  .cartel h3 { font-size: calc(48 * var(--u)); }
+  .cartel p { font-size: calc(28 * var(--u)); }
+  .cartel-boton { font-size: calc(28 * var(--u)); padding: calc(16 * var(--u)) calc(34 * var(--u)); }
+  .cartel:hover { transform: none; }
 }
 
 /* Si la persona pidió menos animaciones en su compu, los stickers no se sacuden */
